@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these materials, please cite the article and this repository."
-title: "Mapping Before Modeling: Decision Data Value Stream Map (DDVSM) replication materials"
+title: "Begin at the End: Decision Data Value Stream Map (DDVSM) replication materials"
 authors:
   - family-names: Dickenson
     given-names: K. Scott
@@ -8,7 +8,8 @@ authors:
     affiliation: "Daniels College of Business, University of Denver"
     email: scott.dickenson@du.edu
 license: MIT
-date-released: 2026-10-26
+version: "1.2"
+date-released: 2026-12-06
 keywords:
   - value stream mapping
   - Toyota Production System

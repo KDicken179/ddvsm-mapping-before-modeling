@@ -1,10 +1,10 @@
-# Mapping Before Modeling: Decision Data Value Stream Map (DDVSM)
+# Begin at the End: Decision Data Value Stream Map (DDVSM)
 
 Replication materials for:
 
-> Dickenson, K. S. (2026). *Mapping before modeling: A decision data value stream method for specifying AI-ready data in manufacturing supply chains.* Manuscript submitted for publication.
+> Dickenson, K. S. (2026). *Begin at the End: Mapping Data Requirements for Business Decisions.* Manuscript submitted for publication.
 
-The Decision Data Value Stream Map integrates value stream mapping with a decision, question, variable, and data-source cascade at each process step. It produces an a priori data specification for a supervised learning task, audits a candidate dataset for coverage gaps and post-outcome fields, applies prediction-time validity and intervention-usefulness tests, and serves as a pre-modeling readiness gate. This repository reproduces the two public-data demonstrations reported in the paper.
+The Decision Data Value Stream Map integrates value stream mapping with a decision, question, variable, and data-source cascade at each process step. It produces an a priori data specification for a supervised learning task, audits a candidate dataset for coverage gaps and inputs unavailable at prediction time, applies prediction-time validity and intervention-usefulness tests, and serves as a pre-modeling readiness gate. This repository reproduces the two public-data demonstrations reported in the paper.
 
 ## Contents
 
@@ -44,12 +44,14 @@ To re-render the map figures (optional), install Node.js and Playwright, then ru
 
 ## Key design choices
 
-- **Case A** excludes `Gender` (no operational meaning). The main results retain the dataset as supplied; a robustness run removes `Customer_rating` and `Customer_care_calls`, which the map flags as likely recorded during or after delivery.
-- **Record steps.** Each variable's record step is the process step at which its value is created, taken from its source rather than from the map column where it is used. Master data and historical aggregates are available from Step 1. Prediction points are before carrier tender for Case A and order release for Case B.
+- **Case A** excludes `Gender` (no operational meaning). The main results retain the dataset as supplied; a robustness run removes `Customer_rating` and `Customer_care_calls`, which the map flags as unavailable at prediction time. The dataset has no timestamps, so their timing is assigned from the process map, which places them during or after delivery.
+- **Record and usable steps.** Each variable's record step is the process step at which its value is created, taken from its source rather than from the map column where it is used. Its usable step is the step at which the value becomes usable to the planner or model. The public datasets carry no refresh or integration timing, so the register sets usable step equal to record step, an assumption that may overstate availability in a live operation. Master data and historical aggregates are available from Step 1. Prediction points are before carrier tender for Case A and order release for Case B.
+- **Unavailable and post-outcome.** Inputs unavailable at prediction time are excluded from the predictor counts. Post-outcome fields, recorded after the outcome itself, are the narrower subset. Case B has four, and Case A's two flagged fields are classed as unavailable at prediction time rather than post-outcome.
 - **Case B** removes canceled and suspected-fraud lines (no delivery outcome), uses a chronological split (train before 2017-04-22, test after), restricts feature sets to variables on the map, and derives workload variables from prior orders only. The naive feature set deliberately includes post-outcome fields to show the leakage the map detects. Every First Class line is late; a sensitivity run excludes First Class.
 
 ## Version history
 
+- **v1.2** (terminology, no reanalysis): Case A's two flagged fields relabeled as unavailable at prediction time; `usable_step` column added to the variable register, set equal to record step; `register_counts.py` reports inputs unavailable at prediction time separately from post-outcome fields; Figure 1 legend and tally updated; article title updated. All numerical results are unchanged from v1.1.
 - **v1.1** (revision): feature sets restricted to the map; variable register with record steps; record-step and timing badges on the maps; bootstrap intervals; First Class sensitivity; feature-selection, temporal-window and order-status tests; method-comparison evidence.
 - **v1.0**: initial release.
 
