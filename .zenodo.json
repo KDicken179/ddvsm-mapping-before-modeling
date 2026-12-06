@@ -1,8 +1,22 @@
 {
-  "title": "Mapping Before Modeling: Decision Data Value Stream Map (DDVSM) replication materials",
+  "title": "Begin at the End: Decision Data Value Stream Map (DDVSM) replication materials",
   "upload_type": "software",
   "description": "Code, map sources, and results reproducing the public-data demonstrations of the Decision Data Value Stream Map.",
-  "creators": [{"name": "Dickenson, K. Scott", "affiliation": "University of Denver", "orcid": "0009-0009-8756-272X"}],
+  "creators": [
+    {
+      "name": "Dickenson, K. Scott",
+      "affiliation": "University of Denver",
+      "orcid": "0009-0009-8756-272X"
+    }
+  ],
   "license": "MIT",
-  "keywords": ["value stream mapping", "machine learning", "data requirements", "data leakage", "Toyota Production System"]
+  "keywords": [
+    "value stream mapping",
+    "machine learning",
+    "data requirements",
+    "data leakage",
+    "Toyota Production System",
+    "decision context"
+  ],
+  "version": "1.2"
 }
