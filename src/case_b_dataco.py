@@ -1,7 +1,7 @@
 """Case B: DataCo Smart Supply Chain (Constante et al., 2019).
 
-Reproduces Tables 6 and 7, Figure 4 inputs, the population rule, the
-post-outcome audit, and the intervention-usefulness test.
+Reproduces the Case B confirmation results (Table 4), the Figure 3 panel B inputs, the population rule,
+the post-outcome audit and the intervention-usefulness test (Section 5.3).
 
 Usage:
     python src/case_b_dataco.py --data data/DataCoSupplyChainDataset.csv --out results/case_b
@@ -27,7 +27,9 @@ COMMERCIAL_CAT = ["Type", "Customer Segment", "Market"]
 TIMING = ["order_hour", "region_load_7d"]
 DDVSM_NUM = COMMERCIAL_NUM + ["Days for shipment (scheduled)", "lines_in_order"] + TIMING
 DDVSM_CAT = COMMERCIAL_CAT + ["Shipping Mode", "lane"]
-# Fields the DDVSM flags as recorded after the decision window or after the outcome
+# Fields added to the specification for the naive (leakage) set. The register flags actual shipping days and the
+# actual ship date (here as ship lag and ship weekday) and order status; latitude and longitude are store
+# coordinates that the map does not specify and are included only to complete the naive set.
 POST_OUTCOME_NUM = ["Days for shipping (real)", "ship_lag_days", "ship_wday", "Latitude", "Longitude"]
 POST_OUTCOME_CAT = ["Order Status"]
 
@@ -100,7 +102,7 @@ def main():
             print(name, mname, round(rows[-1]["AUC"], 4), f"{time.time()-t0:.0f}s", flush=True)
     pd.DataFrame(rows).to_csv(out / "results.csv", index=False)
 
-    # Ablation (Table 7)
+    # Ablation: isolates the two timing variables from lane and lines in order (Section 5.3)
     abl = {"Commercial + shipping mode and scheduled days": (COMMERCIAL_NUM + ["Days for shipment (scheduled)"], COMMERCIAL_CAT + ["Shipping Mode"]),
            "DDVSM spec without timing and workload variables": ([c for c in DDVSM_NUM if c not in TIMING], DDVSM_CAT),
            "Full DDVSM specification": (DDVSM_NUM, DDVSM_CAT)}

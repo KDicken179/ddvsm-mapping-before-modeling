@@ -3,7 +3,7 @@
 // Usage: node maps/render_maps.js
 const { chromium } = require('playwright');
 const path = require('path');
-const jobs = [['figure1_case_a_map.html', 'Figure1_DDVSM_CaseA'], ['figure3_case_b_map.html', 'Figure3_DDVSM_CaseB']];
+const jobs = [['figure1_case_a_map.html', 'Figure1_DDVSM_CaseA'], ['figure2_case_b_map.html', 'Figure2_DDVSM_CaseB']];
 (async () => {
   const b = await chromium.launch();
   for (const [src, name] of jobs) {

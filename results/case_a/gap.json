@@ -1,13 +1,13 @@
 {
- "late_total": 1430,
- "caught": 996,
- "missed": 434,
- "late_hi": 631,
- "caught_hi": 630,
+ "late_total": 1641,
+ "caught": 1014,
+ "missed": 627,
+ "late_hi": 632,
+ "caught_hi": 631,
  "missed_hi": 1,
- "late_lo": 799,
- "caught_lo": 366,
- "missed_lo": 433,
- "ontime_lo_flagged": 275,
- "ontime_lo": 820
+ "late_lo": 1009,
+ "caught_lo": 383,
+ "missed_lo": 626,
+ "ontime_lo_flagged": 361,
+ "ontime_lo": 1109
 }

@@ -1,12 +1,13 @@
 """Case A: e-commerce shipping (Kaggle "Customer Analytics", prachi13).
 
-Reproduces Table 5, Figure 2, the robustness check, and the threshold analysis.
+Reproduces the Case A confirmation results (Section 5.2), Figure 3 panel A, the robustness check
+without the two fields unavailable at prediction time, the threshold analysis, and segment AUC by discount.
 
 Usage:
     python src/case_a_ecommerce.py --data data/Train.csv --out results/case_a
 
-The paper uses records with ID <= 8999 (the labeled subset of the public copy).
-Use --max-id 0 to run on all records instead.
+All 10,999 records of the Kaggle file are used by default (v1.3). Earlier versions (v1.0 to v1.2)
+used records with ID <= 8999; reproduce them with --max-id 8999 (results/case_a_id_le_8999).
 """
 import argparse, json
 from pathlib import Path
@@ -74,7 +75,7 @@ def evaluate(X, y, label):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True); ap.add_argument("--out", default="results/case_a")
-    ap.add_argument("--max-id", type=int, default=8999)
+    ap.add_argument("--max-id", type=int, default=0)
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     df = load(a.data, a.max_id)
     y = df[TARGET].astype(int)
@@ -95,7 +96,14 @@ def main():
         thr.append({"threshold": t, "recall": float((f & (yte == 1)).sum() / (yte == 1).sum()), "flagged_share": float(f.mean())})
     pd.DataFrame(thr).to_csv(out / "thresholds.csv", index=False)
 
-    # Gap analysis (Figure 2)
+    # Segment AUC: discount above 10 (every record late) versus 10 or less, for every model
+    hi_te = (Xte["Discount_offered"] > 10).values
+    seg = [{"Model": k, "AUC discount <= 10": float(roc_auc_score(yte[~hi_te], pp[~hi_te])),
+            "n discount <= 10": int((~hi_te).sum()), "late rate discount <= 10": float(yte[~hi_te].mean())}
+           for k, (_, pp) in fitted.items() if not k.startswith("Majority")]
+    pd.DataFrame(seg).to_csv(out / "segment_auc.csv", index=False)
+
+    # Gap analysis (Figure 3, panel A)
     yh = (p >= 0.5).astype(int); late = (yte == 1).values; hi = (Xte["Discount_offered"] > 10).values
     gap = {"late_total": int(late.sum()), "caught": int((late & (yh == 1)).sum()), "missed": int((late & (yh == 0)).sum()),
            "late_hi": int((late & hi).sum()), "caught_hi": int((late & hi & (yh == 1)).sum()), "missed_hi": int((late & hi & (yh == 0)).sum()),

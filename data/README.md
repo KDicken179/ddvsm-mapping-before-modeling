@@ -9,6 +9,6 @@ The datasets are not redistributed in this repository. Download them from their 
 
 Notes
 
-- Case A in the paper uses records with `ID <= 8999` (8,999 records), the labeled subset of the public copy used during the study. The script applies this filter by default (`--max-id 8999`). Use `--max-id 0` to run on all 10,999 records; results will differ slightly.
+- Case A uses all 10,999 records of the Kaggle file (v1.3). Versions 1.0 to 1.2 used records with `ID <= 8999`; reproduce them with `--max-id 8999`. Records with ID above 8,999 contain no discount above 10 and have a lower late rate, so the two samples give different results.
 - In Case A, `Reached.on.Time_Y.N = 1` means the shipment was **late**.
 - The DataCo file is read with `latin-1` encoding.

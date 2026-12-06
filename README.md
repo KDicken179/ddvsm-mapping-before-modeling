@@ -4,20 +4,20 @@ Replication materials for:
 
 > Dickenson, K. S. (2026). *Begin at the End: Mapping Data Requirements for Business Decisions.* Manuscript submitted for publication.
 
-The Decision Data Value Stream Map integrates value stream mapping with a decision, question, variable, and data-source cascade at each process step. It produces an a priori data specification for a supervised learning task, audits a candidate dataset for coverage gaps and inputs unavailable at prediction time, applies prediction-time validity and intervention-usefulness tests, and serves as a pre-modeling readiness gate. This repository reproduces the two public-data demonstrations reported in the paper.
+The Decision Data Value Stream Map applies value stream mapping to the data initiative itself. An outcome layer links decisions to enterprise goals and their KPIs, and a decision, question, variable, and data-source cascade sits under each process step. It produces an a priori data specification for a supervised learning task, audits a candidate dataset for coverage gaps and inputs unavailable at prediction time, applies prediction-time validity and intervention-usefulness tests, and serves as a pre-modeling readiness gate. This repository reproduces the two public-data demonstrations reported in the paper.
 
 ## Contents
 
 | Path | Purpose |
 |---|---|
-| `src/case_a_ecommerce.py` | Case A (e-commerce shipping): confirmation models, robustness check without post-delivery fields, threshold and information-gap analysis (Figure 3, panel A). Uses records with ID up to 8,999, the labeled subset of the public copy |
+| `src/case_a_ecommerce.py` | Case A (e-commerce shipping): confirmation models, robustness check without post-delivery fields, threshold analysis, segment AUC by discount and Figure 3 panel A inputs. Uses all 10,999 records (v1.3); `--max-id 8999` reproduces v1.0 to v1.2 (`results/case_a_id_le_8999`) |
 | `src/case_b_dataco.py` | Case B (DataCo): population rule, feature sets restricted to variables on the map, ablation, importance, intervention-usefulness test (Table 4) |
 | `src/case_b_robustness.py` | Bootstrap 95% intervals for the nested feature sets and the First Class sensitivity check (Table 4) |
 | `src/case_b_visibility.py` | Automated feature selection baseline (Table 5), temporal-window leakage and order-status proxy tests (Table 4) |
 | `src/register_counts.py` | Computes coverage measures from `maps/variable_register.csv` |
-| `src/make_figures.py` | Builds Figure 3 (confirmation) from saved results |
+| `src/make_figures.py` | Builds Figure 3 (what the confirmation models showed) from saved results |
 | `maps/` | HTML sources for the map figures (Figures 1 and 2), the variable register with record steps and classes, and a renderer |
-| `docs/method_comparison_evidence.md` | Source evidence, with page references, for the method comparison (Tables 1 and 5) |
+| `docs/method_comparison_evidence.md` | Source evidence, with page references, for the method comparison (Tables 1 and 5), including value stream mapping 4.0 and the Machine Learning Canvas |
 | `notebooks/case_a_ann_walkthrough.ipynb` | Step-by-step notebook for the Case A neural network |
 | `results/` | Outputs produced for the manuscript |
 | `figures/` | Submission figures (vector PDF and high-resolution PNG) |
@@ -51,6 +51,7 @@ To re-render the map figures (optional), install Node.js and Playwright, then ru
 
 ## Version history
 
+- **v1.3** (scrub and full Case A data): Case A now uses all 10,999 records of the cited Kaggle file (earlier versions used IDs 1 to 8,999; those outputs are kept in `results/case_a_id_le_8999` and reproduce exactly with `--max-id 8999`); segment AUC by discount added; `register_counts.py` documents the coverage and unavailable-set definitions and reports specified variables usable only after the prediction point; method-comparison evidence updated with the primary Meudt et al. (2017) text, Value Stream 4.0 (Metternich, Meudt and Hartmann, 2025) chapters 4 and 5, the Machine Learning Canvas and GQM+Strategies (Basili et al., 2007), and Rokoss et al. intervention lead time (C6) revised from Yes to Partial; Table 1 evidence adds an enterprise-goal capability and a column crosswalk; Figures 1 and 2 gain an illustrative outcome layer (customer satisfaction, cost and cash linked to OTIF, cost per mile and trailer utilization, and days on hand); Figure 3 regenerated; JIM-era figures removed and the Case B map renamed to Figure 2; docstrings aligned with the manuscript. Case B results unchanged (rerun reproduces every file exactly).
 - **v1.2** (terminology, no reanalysis): Case A's two flagged fields relabeled as unavailable at prediction time; `usable_step` column added to the variable register, set equal to record step; `register_counts.py` reports inputs unavailable at prediction time separately from post-outcome fields; Figure 1 legend and tally updated; article title updated. All numerical results are unchanged from v1.1.
 - **v1.1** (revision): feature sets restricted to the map; variable register with record steps; record-step and timing badges on the maps; bootstrap intervals; First Class sensitivity; feature-selection, temporal-window and order-status tests; method-comparison evidence.
 - **v1.0**: initial release.
